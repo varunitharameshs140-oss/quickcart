@@ -1,0 +1,19 @@
+.header {
+  background: linear-gradient(to right, #5f9cff, #7a5cff);
+  color: white;
+  padding: 20px;
+  text-align: center;
+  border-radius: 15px;
+  position: relative;
+}
+
+.cart {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: white;
+  color: black;
+  padding: 5px 12px;
+  border-radius: 20px;
+  cursor: pointer;
+}
