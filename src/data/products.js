@@ -17,10 +17,10 @@ export const products = [
   },
   {
     id: 3,
-    name: "Laptop Stand",
+    name: "Mouse",
     price: 299,
     image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46",
-    description: "Comfortable stand",
+    description: "Comfortable Mouse",
     category: "Accessories",
   },
 ];
