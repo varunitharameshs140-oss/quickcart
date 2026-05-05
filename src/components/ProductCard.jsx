@@ -1,6 +1,5 @@
 import "../styles/ProductCard.css";
 
-
 function ProductCard({ product, addToCart }) {
   return (
     <div className="product-card">
