@@ -1,18 +1,20 @@
-function Cart({ cart, setShowCart, removeFromCart, increaseQty, decreaseQty }) {
+import { Link } from "react-router-dom";
 
+function Cart({ cart, removeFromCart, increaseQty, decreaseQty }) {
   const total = cart.reduce(
     (sum, item) => sum + item.price * item.quantity,
     0
   );
 
   return (
-    <div>
+    <div className="cart-container">
       <h2>🛒 Your Cart</h2>
 
-      {cart.map(item => (
-        <div key={item.id}>
+      {cart.map((item) => (
+        <div key={item.id} className="cart-item">
           <p>
-            {item.name} × {item.quantity} - ₹{item.price * item.quantity}
+            {item.name} × {item.quantity} - ₹
+            {item.price * item.quantity}
           </p>
 
           <button onClick={() => decreaseQty(item.id)}>-</button>
@@ -29,11 +31,11 @@ function Cart({ cart, setShowCart, removeFromCart, increaseQty, decreaseQty }) {
         </div>
       ))}
 
-      <h3>Total: ₹{total}</h3>
+      <h3 className="total">Total: ₹{total}</h3>
 
-      <button onClick={() => setShowCart(false)}>
-        Back to Shop
-      </button>
+      <Link to="/">
+        <button>Back to Shop</button>
+      </Link>
     </div>
   );
 }
