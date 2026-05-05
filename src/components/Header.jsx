@@ -1,11 +1,32 @@
-function Header({ cartItemCount, onCartClick }) {
+import { Link, NavLink } from "react-router-dom";
+import "../styles/Header.css";
+
+function Header({ cartCount }) {
   return (
     <div className="header">
-      <h1>🛒 QuickCart</h1>
+      <Link to="/" className="logo">
+        <h1>🛒 QuickCart</h1>
+      </Link>
 
-      <button onClick={onCartClick}>
-        🛒 {cartItemCount}
-      </button>
+      <div className="nav">
+        <NavLink
+          to="/"
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
+        >
+          Home
+        </NavLink>
+
+        <NavLink
+          to="/cart"
+          className={({ isActive }) =>
+            isActive ? "nav-link active" : "nav-link"
+          }
+        >
+          🛒 {cartCount}
+        </NavLink>
+      </div>
     </div>
   );
 }
